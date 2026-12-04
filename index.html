@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RatavIA — Multimodal 3D Sign, Vision, Braille &amp; Motility Accessibility Platform</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <style>
+    :root {
+      --bg: #eef3f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --fg: #0f172a;
+      --mut: #475569;
+      --line: rgba(15, 23, 42, 0.12);
+      --acc: #0284c7;
+      --acc-2: #059669;
+      --pill: rgba(2, 132, 199, 0.1);
+    }
+    body.theme-dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #0f172a;
+      --fg: #f1f5f9;
+      --mut: #94a3b8;
+      --line: rgba(148, 163, 184, 0.22);
+      --acc: #38bdf8;
+      --acc-2: #34d399;
+      --pill: rgba(56, 189, 248, 0.14);
+    }
+    body.theme-hc {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-alt: #141414;
+      --fg: #ffffff;
+      --mut: #fde047;
+      --line: #facc15;
+      --acc: #fde047;
+      --acc-2: #4ade80;
+      --pill: #1f1f1f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--acc); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 100;
+      background: var(--acc); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 700;
+    }
+    .skip-link:focus { left: 12px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
+    .badge { font-size: 11px; font-family: monospace; padding: 3px 9px; border-radius: 999px; background: var(--pill); color: var(--acc); border: 1px solid var(--line); font-weight: 700; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 14px; font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--line); border-radius: 10px; padding: 9px 15px;
+      font-weight: 700; font-size: 13px; cursor: pointer; background: var(--surface-alt); color: var(--fg);
+    }
+    .btn-primary { background: var(--acc); color: #fff; border-color: transparent; }
+    body.theme-hc .btn-primary { color: #000; }
+    .btn-green { background: var(--acc-2); color: #fff; border-color: transparent; }
+    body.theme-hc .btn-green { color: #000; }
+    main { padding: 28px 24px 64px; }
+    section { margin-bottom: 48px; }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 28px; align-items: center;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.12; margin: 10px 0 12px; letter-spacing: -0.02em; }
+    h2 { font-size: 24px; margin: 0 0 8px; letter-spacing: -0.01em; }
+    p.lead { font-size: 16px; color: var(--mut); margin: 0 0 18px; }
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn.active { background: var(--acc); color: #fff; border-color: transparent; }
+    body.theme-hc .tab-btn.active { color: #000; }
+    pre, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10px;
+    }
+    pre { padding: 12px; overflow-x: auto; font-size: 12px; margin: 0; }
+    code { padding: 2px 5px; font-size: 12px; }
+    label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: var(--mut); }
+    input, select, textarea {
+      width: 100%; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-alt);
+      color: var(--fg); padding: 9px 11px; font-size: 14px; font-family: inherit;
+    }
+    .queue-item {
+      border: 1px solid var(--line); background: var(--surface-alt); border-radius: 10px; padding: 10px 12px; font-size: 13px;
+    }
+    .pill-status { font-size: 10px; font-family: monospace; padding: 2px 7px; border-radius: 999px; background: var(--pill); color: var(--acc); font-weight: 700; text-transform: uppercase; }
+    footer { border-top: 1px solid var(--line); padding: 20px 24px; color: var(--mut); font-size: 13px; text-align: center; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <img src="./images/iris_avatar_icon.png" alt="IRIS Mascot" style="width:28px;height:28px;border-radius:8px;vertical-align:middle;" />
+        <span>RatavIA</span>
+        <span id="siteVersionBadge" class="badge">v1.3.6</span>
+      </div>
+      <nav class="links" aria-label="Primary Navigation">
+        <a href="#features">Accessibility Suite</a>
+        <a href="#mobile-showcase">Android &amp; IRIS</a>
+        <a href="#downloads">Downloads &amp; Provisioning</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#support">Testers &amp; Support</a>
+        <a id="siteOpenStudioLink" href="./manual.html" target="_blank" rel="noopener">Open User Manual ↗</a>
+        <button id="btnSiteTheme" type="button" class="btn" aria-label="Switch color theme">◐ Theme: Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <!-- HERO -->
+    <section class="hero" aria-label="Product Overview and Interactive 3D Avatar">
+      <div>
+        <span class="badge">100% Local AI · Privacy-First · Zero Cloud Subscriptions</span>
+        <h1>Ubiquitous Bi-Directional Accessibility Powered by 3D Avatars</h1>
+        <p class="lead">
+          Sign-language interpretation (ASL, SASL, BSL), offline CV Sign-to-Speech, low-vision scene narration &amp; Windows OCR, Braille Clean ARIA &amp; DIY ESP32 bridge, and hands-free Motility Dwell/Head control — built on a tiny white-label <code>&lt;ratavia-avatar&gt;</code> core.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <a href="#downloads" class="btn btn-primary">⬇ Get Installers &amp; Extension</a>
+          <a href="#support" class="btn btn-green">🧪 Join Beta &amp; Support</a>
+          <a href="./docs/DEVELOPER_INTEGRATION_GUIDE.md" class="btn" target="_blank" rel="noopener">🛠️ Developer SDK Docs</a>
+        </div>
+        <div class="demo-controls">
+          <input id="heroPhraseInput" type="text" value="Welcome to RatavIA accessibility platform" aria-label="Test phrase for live hero avatar" style="max-width:300px;" />
+          <button id="btnHeroSign" type="button" class="btn btn-primary">🤟 Sign Live</button>
+          <button id="btnHeroSpeak" type="button" class="btn">🗣️ Speak</button>
+        </div>
+        <p id="heroStatus" style="font-size:12px;color:var(--mut);margin-top:8px;font-family:monospace;">Hero Core SDK loaded lazily (~1.07 MB). Click "Sign Live" to stream sign_language.min.js on demand.</p>
+      </div>
+
+      <div>
+        <ratavia-avatar id="heroAvatar"
+          brand="RatavIA Live Demo"
+          tagline="Click Sign Live or Speak to preview"
+          accent="#0284c7"
+          bg="#1e293b"
+          avatar="./models/humans/Rocketbox_AdultFemale_01.glb"
+          plugin-base="./public/plugins"
+          show-popout="true"></ratavia-avatar>
+      </div>
+    </section>
+
+    <!-- PERSONA FEATURE TABS -->
+    <section id="features">
+      <h2>Engineered Across Every Accessibility Dimension</h2>
+      <p class="lead">Explore each standalone plugin module or run the full bundled studio suite.</p>
+      <div class="tab-bar" role="tablist" aria-label="Accessibility Modules">
+        <button type="button" class="btn tab-btn active" role="tab" aria-selected="true" data-tab="deaf">🤟 Deaf &amp; Hard-of-Hearing</button>
+        <button type="button" class="btn tab-btn" role="tab" aria-selected="false" data-tab="vision">👁️‍🗨️ Blind, Low-Vision &amp; Braille</button>
+        <button type="button" class="btn tab-btn" role="tab" aria-selected="false" data-tab="motility">🦾 Motility Hands-Free</button>
+        <button type="button" class="btn tab-btn" role="tab" aria-selected="false" data-tab="sdk">🏷️ White-Label SDK</button>
+      </div>
+      <div id="personaPanel" class="card"></div>
+    </section>
+
+    <!-- MOBILE SHOWCASE & IRIS MASCOT -->
+    <section id="mobile-showcase">
+      <h2>IRIS Brand Identity &amp; Google Play Android Companion</h2>
+      <p class="lead">Standalone offline 3D interpreter (<strong><code>com.acidcow.ratavia</code></strong>), bust-view finger skeleton clarity, on-device Sign CV + OCR + 3D Spatial Wayfinding, and live synced Studio captions.</p>
+
+      <div class="grid-2" style="margin-bottom:14px;align-items:stretch;">
+        <div class="card" style="justify-content:space-between;">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <img src="./images/iris_avatar_icon.png" alt="RatavIA IRIS Mascot Icon" style="width:48px;height:48px;border-radius:12px;border:1px solid var(--line);" />
+              <div>
+                <h3 style="margin:0;font-size:18px;">Android Internal Testing Access</h3>
+                <div style="font-size:12px;color:var(--mut);">Package: <code>com.acidcow.ratavia</code> · Google Play Internal Test Track</div>
+              </div>
+            </div>
+            <p style="font-size:14px;margin:0 0 10px;">
+              RatavIA Sign &amp; Vision for Android is currently available on the <strong>Google Play Internal Testing</strong> track while pre-production accessibility validation runs.
+              Want early access on your Android phone? Email us the Google account address used in your Play Store app and we&rsquo;ll send your opt-in invite link:
+            </p>
+            <div style="padding:10px 12px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--line);font-size:14px;margin-bottom:12px;">
+              <strong>Tester Access Email:</strong> <a href="mailto:rataviaaccessibility@gmail.com?subject=RatavIA%20Android%20Internal%20Testing%20Request&body=Hi%20RatavIA%20team%2C%0A%0APlease%20add%20my%20Google%20Play%20email%20to%20the%20Android%20Internal%20Testing%20list%3A%0A%0AGoogle%20Play%20Email%3A%20%0ADevice%20Model%20%2F%20Android%20Version%3A%20">rataviaaccessibility@gmail.com</a>
+            </div>
+          </div>
+          <div id="playDevLinkWrap" style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="mailto:rataviaaccessibility@gmail.com?subject=RatavIA%20Android%20Internal%20Testing%20Request&body=Hi%20RatavIA%20team%2C%0A%0APlease%20add%20my%20Google%20Play%20email%20to%20the%20Android%20Internal%20Testing%20list%3A%0A%0AGoogle%20Play%20Email%3A%20%0ADevice%20Model%20%2F%20Android%20Version%3A%20" class="btn btn-primary">✉ Request Play Tester Invite</a>
+            <a href="#downloads" class="btn">📦 Direct APK / Store Downloads</a>
+          </div>
+        </div>
+
+        <div class="card" style="padding:10px;justify-content:center;">
+          <img src="./images/play_developer_header.jpg" alt="RatavIA Google Play Developer Page Header featuring IRIS and 3D Sign Interpreters" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);" />
+          <div style="font-size:12px;color:var(--mut);margin-top:8px;text-align:center;">
+            Official Google Play Store Developer Banner (featuring IRIS mascot &amp; RatavIA mobile signing)
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;padding:10px;">
+        <img src="./images/play_feature_graphic.png" alt="RatavIA Play Feature Banner featuring IRIS and 3D Sign Interpretation" style="width:100%;max-height:340px;object-fit:cover;border-radius:10px;border:1px solid var(--line);" />
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;">
+        <div class="card" style="padding:10px;text-align:center;">
+          <img src="./images/mobile_screenshot_1_home.png" alt="RatavIA Mobile Offline Interpreter" style="width:100%;border-radius:8px;border:1px solid var(--line);" />
+          <div style="font-size:12px;font-weight:700;margin-top:6px;">Offline 3D Interpreter</div>
+        </div>
+        <div class="card" style="padding:10px;text-align:center;">
+          <img src="./images/mobile_screenshot_2_tools.png" alt="Quick Phrases & Multi-Cam Controls" style="width:100%;border-radius:8px;border:1px solid var(--line);" />
+          <div style="font-size:12px;font-weight:700;margin-top:6px;">Quick Phrases &amp; Tools</div>
+        </div>
+        <div class="card" style="padding:10px;text-align:center;">
+          <img src="./images/mobile_screenshot_3_chloe_bust_skeleton.png" alt="Chloe Bust View with 3D Finger Skeleton" style="width:100%;border-radius:8px;border:1px solid var(--line);" />
+          <div style="font-size:12px;font-weight:700;margin-top:6px;">Bust + 3D Hand Skeleton</div>
+        </div>
+        <div class="card" style="padding:10px;text-align:center;">
+          <img src="./images/mobile_screenshot_4_vision_cv_spatial.png" alt="Offline Camera Sign CV and 3D Spatial Wayfinder" style="width:100%;border-radius:8px;border:1px solid var(--line);" />
+          <div style="font-size:12px;font-weight:700;margin-top:6px;">Sign CV + Wayfinder</div>
+        </div>
+        <div class="card" style="padding:10px;text-align:center;">
+          <img src="./images/mobile_screenshot_5_captions_quick_signs.png" alt="Live Synced Studio Captions & SASL Dialect" style="width:100%;border-radius:8px;border:1px solid var(--line);" />
+          <div style="font-size:12px;font-weight:700;margin-top:6px;">Live Captions &amp; SASL</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALLER PROVISIONING & DOWNLOADS -->
+    <section id="downloads">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px;">
+        <div>
+          <h2>Installer Provisioning &amp; Store Channels</h2>
+          <p class="lead" style="margin:0;">Modular ZIPs, Store packages &amp; CLI scripts for Windows (Portable + MSIX), Linux (.deb / .tar.gz), Android (.apk / Play .aab), Chrome Extension &amp; White-Label SDK.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="relSourceTag" class="badge">Manifest: version.json</span>
+          <a id="ghReleasesLink" href="https://github.com/Acidcow/ratavia-portal/releases" target="_blank" rel="noopener" class="btn">📦 GitHub Releases ↗</a>
+        </div>
+      </div>
+
+      <div id="downloadCards" class="grid-3"></div>
+
+      <div class="card" style="margin-top:16px;">
+        <strong>⚡ Automated Provisioning Commands (Copy &amp; Run Offline / CI Verified)</strong>
+        <div class="grid-3">
+          <div>
+            <div style="font-size:12px;color:var(--mut);margin-bottom:4px;">Windows 10/11 (Portable + Microsoft Store MSIX)</div>
+            <pre>powershell -NoProfile -ExecutionPolicy Bypass -File installer\build_installer.ps1
+# Store MSIX: powershell -ExecutionPolicy Bypass -File installer\build_msix.ps1</pre>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--mut);margin-bottom:4px;">Linux (.deb / Ubuntu / Portable .tar.gz)</div>
+            <pre>sudo apt install ./ratavia_1.2.0_amd64.deb
+# Or build from source: bash installer/build_linux_packages.sh</pre>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--mut);margin-bottom:4px;">Android Companion (.apk / Google Play .aab)</div>
+            <pre>adb install -r RatavIA-Android-v1.3.6.apk
+# Or build &amp; test: cd android &amp;&amp; .\gradlew.bat testDebugUnitTest bundleRelease</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP & HIGHLIGHTS -->
+    <section id="roadmap">
+      <div class="grid-2">
+        <div class="card">
+          <h2>What's New in <span id="roadmapVer">v1.3.6</span></h2>
+          <ul id="releaseHighlights" style="margin:0;padding-left:18px;font-size:14px;"></ul>
+        </div>
+        <div class="card">
+          <h2>Public Product Roadmap</h2>
+          <div id="roadmapList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRATION, SUPPORT & FEEDBACK -->
+    <section id="support">
+      <h2>Beta Registration, Support Tracker &amp; Feedback</h2>
+      <p class="lead">Register for tester updates, request Google Play Android Internal Testing via <a href="mailto:rataviaaccessibility@gmail.com?subject=RatavIA%20Android%20Internal%20Testing%20Request"><code>rataviaaccessibility@gmail.com</code></a>, or log a bug with diagnostics.</p>
+      <div class="grid-2">
+        <form id="feedbackForm" class="card">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <label class="field">Submission Type
+              <select id="fbKind">
+                <option value="registration">🧪 Beta Tester Registration</option>
+                <option value="bug">🐞 Support Ticket / Bug Report</option>
+                <option value="feedback">💡 Feature / Accessibility Feedback</option>
+                <option value="lexicon">🤟 Sign Gloss / Dialect Request</option>
+              </select>
+            </label>
+            <label class="field">Target Platform
+              <select id="fbPlatform">
+                <option value="Windows 11 + Chrome">Windows 11 + Chrome</option>
+                <option value="Windows 10 + Chrome">Windows 10 + Chrome</option>
+                <option value="Ubuntu / Debian Linux + Chrome">Ubuntu / Debian Linux + Chrome</option>
+                <option value="Android Companion (Offline 3D)">Android Companion (Offline 3D)</option>
+                <option value="White-Label SDK Integrator">White-Label SDK Integrator</option>
+              </select>
+            </label>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <label class="field">Name / Handle <input id="fbName" type="text" placeholder="Alex / Team Name" /></label>
+            <label class="field">Contact Email (optional, kept private) <input id="fbEmail" type="email" placeholder="tester@example.org" /></label>
+          </div>
+          <label class="field">Summary / Subject <input id="fbSubject" type="text" required placeholder="e.g., Request SASL term or report audio setup issue" /></label>
+          <label class="field">Details / Environment Notes <textarea id="fbMessage" rows="3" required placeholder="Share feedback, steps to reproduce, or browser/audio hardware details..."></textarea></label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input id="fbAttachDiag" type="checkbox" checked style="width:auto;" />
+            <span>Attach anonymized client diagnostics (OS UA, WebGL GPU, Web Speech, Core SDK version)</span>
+          </label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;">
+            <button type="submit" class="btn btn-primary">📨 Submit to Local Queue</button>
+            <button id="btnOpenGhIssue" type="button" class="btn">🐙 Open as GitHub Issue ↗</button>
+            <button id="btnDownloadDiag" type="button" class="btn">⬇ Export Diagnostics JSON</button>
+          </div>
+          <div id="fbResultMsg" aria-live="polite" style="font-size:12px;font-family:monospace;color:var(--acc-2);min-height:18px;"></div>
+        </form>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <h3 style="margin:0;font-size:17px;">Recent Support &amp; Registration Queue</h3>
+            <button id="btnRefreshTickets" type="button" class="btn" style="padding:5px 10px;font-size:12px;">↻ Refresh</button>
+          </div>
+          <p style="font-size:12px;color:var(--mut);margin:0;">Submissions stored locally via <code>/api/feedback</code> (stripped of personal email before display) or queued in your browser when viewing statically on GitHub Pages.</p>
+          <div id="supportQueueList" style="display:flex;flex-direction:column;gap:8px;max-height:330px;overflow-y:auto;">
+            <div class="queue-item" style="color:var(--mut);">Loading support tracker...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    RatavIA Accessibility Platform · Contact: <a href="mailto:rataviaaccessibility@gmail.com" style="color:var(--acc);">rataviaaccessibility@gmail.com</a> · License (<a href="./docs/ETHICS_AND_LICENSING_CHARTER.md" style="color:var(--acc);">Charter</a>) · <a href="./manual.html" style="color:var(--acc);">User Guide</a> · <a href="./privacy.html" style="color:var(--acc);">Privacy Policy</a> · <a href="./terms.html" style="color:var(--acc);">Terms of Service</a>
+  </footer>
+
+  <script src="./public/ratavia_core_avatar.min.js"></script>
+  <script>
+    const themes = ['', 'theme-dark', 'theme-hc'];
+    const themeLabels = ['Light', 'Dark', 'High Contrast'];
+    let themeIdx = 0;
+    document.getElementById('btnSiteTheme').addEventListener('click', (e) => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      document.body.className = themes[themeIdx];
+      e.target.textContent = `◐ Theme: ${themeLabels[themeIdx]}`;
+    });
+
+    const heroAvatar = document.getElementById('heroAvatar');
+    const heroInput = document.getElementById('heroPhraseInput');
+    const heroStatus = document.getElementById('heroStatus');
+    let signLoaded = false;
+
+    document.getElementById('btnHeroSign').addEventListener('click', async () => {
+      const phrase = heroInput.value.trim();
+      if (!phrase || !heroAvatar) return;
+      if (!signLoaded && heroAvatar.plugins?.loadExternalPlugin) {
+        heroStatus.textContent = 'Lazy-loading sign_language.min.js on demand...';
+        try {
+          await heroAvatar.plugins.loadExternalPlugin('sign-language', './public/plugins');
+          signLoaded = true;
+        } catch (err) {
+          heroStatus.textContent = `Plugin load warning: ${err?.message || err}`;
+        }
+      }
+      heroAvatar.sign?.(phrase);
+      heroStatus.textContent = `Signing live: "${phrase}"`;
+    });
+
+    document.getElementById('btnHeroSpeak').addEventListener('click', () => {
+      const phrase = heroInput.value.trim();
+      if (phrase && heroAvatar) heroAvatar.speak?.(phrase);
+    });
+
+    const PERSONAS = {
+      deaf: {
+        title: 'Deaf & Hard-of-Hearing Communication Suite',
+        points: [
+          'Real-time 3D avatar signing across 6 photorealistic Rocketbox humans + 34 VRMs (ASL / Intl Sign, SASL, BSL).',
+          'Multi-source audio/video capture: Mic, Chrome Extension Sound Out (YouTube/Teams/Netflix), Windows WASAPI Loopback (:8000), & Stream CC.',
+          'Linked Full Transcript <-> Signed Script panels with fluff stripping, contextual word repair, + Teach Fix, and zero-FFmpeg 16kHz WAV fast-path.'
+        ]
+      },
+      vision: {
+        title: 'Blind, Low-Vision, Spatial Splatting & Tactile Braille Access',
+        points: [
+          'Spoken scene & object narration (EfficientDet + Hands), 3D Spatial Gaussian Splatting Wayfinding (clock-face item locator), and WCAG High Contrast.',
+          'Built-in Camera OCR (browser TextDetector, Studio Windows.Media.Ocr, & offline contrast-band reader) plus opt-in AES-256-GCM local Contact Vault.',
+          'Braille Clean ARIA (Screen-Reader Only mode preventing double-speaking), focusable caption review log, and DIY ESP32 Web Serial firmware.'
+        ]
+      },
+      motility: {
+        title: 'Motility & Hands-Free Control',
+        points: [
+          'Voice command router ("scroll down", "reset camera", "pause", "pop out", quick poses) and 1-tap phrase macros.',
+          '1.1s radial SVG Pointer Dwell Clicker that clicks buttons/links cleanly without pressing mouse buttons.',
+          'Offline 32x24 luminance-centroid webcam Head-Nod / Head-Shake / Deliberate Blink triggers and Space single-switch scanning.'
+        ]
+      },
+      sdk: {
+        title: 'Pluggable White-Label Core SDK (<ratavia-avatar>)',
+        points: [
+          'Zero-lexicon, ~1.07 MB core renderer supporting VRM, GLB, FACS expressions, lip-sync, and chromeless Pop-Out windows.',
+          'Load optional Sign, Vision/Braille, or Motility plugins dynamically via <ratavia-avatar plugins="sign-language" plugin-base="./public/plugins">.',
+          'Live brand/accent/stage customization and custom third-party plugin hooks via RataviaPluginHost.'
+        ]
+      }
+    };
+
+    const personaPanel = document.getElementById('personaPanel');
+    function showPersona(key) {
+      const data = PERSONAS[key] || PERSONAS.deaf;
+      personaPanel.innerHTML = `<h3 style="margin:0 0 6px;">${data.title}</h3><ul style="margin:0;padding-left:20px;font-size:14px;">${data.points.map((p) => `<li>${p}</li>`).join('')}</ul>`;
+      if (key === 'sdk') {
+        const pre = document.createElement('pre');
+        pre.textContent = '<script src="public/ratavia_core_avatar.min.js"><\/script>\n<ratavia-avatar brand="Your Brand" accent="#0284c7" plugins="sign-language" plugin-base="public/plugins" show-popout="true"></ratavia-avatar>';
+        personaPanel.appendChild(pre);
+      }
+    }
+    showPersona('deaf');
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        showPersona(btn.dataset.tab);
+      });
+    });
+
+    let currentRepo = 'Acidcow/ratavia-portal';
+    async function loadManifestAndReleases() {
+      let manifest = null;
+      for (const path of ['./version.json', '../version.json']) {
+        try {
+          const res = await fetch(path);
+          if (res.ok) { manifest = await res.json(); break; }
+        } catch (_) {}
+      }
+      if (!manifest) return;
+      currentRepo = manifest.portalRepo || manifest.repo || currentRepo;
+      document.getElementById('siteVersionBadge').textContent = manifest.tag || `v${manifest.version}`;
+      document.getElementById('roadmapVer').textContent = manifest.tag || `v${manifest.version}`;
+
+      const playWrap = document.getElementById('playDevLinkWrap');
+      if (playWrap && (manifest.playDevUrl || manifest.playAppUrl)) {
+        if (manifest.playAppUrl) {
+          const appBtn = document.createElement('a');
+          appBtn.href = manifest.playAppUrl;
+          appBtn.target = '_blank';
+          appBtn.rel = 'noopener';
+          appBtn.className = 'btn btn-green';
+          appBtn.textContent = '▶ Google Play App Page ↗';
+          playWrap.appendChild(appBtn);
+        }
+        if (manifest.playDevUrl) {
+          const devBtn = document.createElement('a');
+          devBtn.href = manifest.playDevUrl;
+          devBtn.target = '_blank';
+          devBtn.rel = 'noopener';
+          devBtn.className = 'btn';
+          devBtn.textContent = '🏪 Play Developer Page ↗';
+          playWrap.appendChild(devBtn);
+        }
+      }
+
+      const dlRoot = document.getElementById('downloadCards');
+      dlRoot.textContent = '';
+      (manifest.packages || []).forEach((pkg) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const topRow = document.createElement('div');
+        topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;';
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = pkg.title || '';
+        const badgeEl = document.createElement('span');
+        badgeEl.className = 'badge';
+        badgeEl.textContent = pkg.sizeLabel || '';
+        topRow.append(titleEl, badgeEl);
+        const descEl = document.createElement('p');
+        descEl.style.cssText = 'font-size:13px;color:var(--mut);margin:0;';
+        descEl.textContent = pkg.description || '';
+        const codeEl = document.createElement('code');
+        codeEl.style.cssText = 'display:block;padding:6px 8px;overflow:hidden;text-overflow:ellipsis;';
+        codeEl.textContent = pkg.filename || '';
+        const linkEl = document.createElement('a');
+        linkEl.href = `https://github.com/${encodeURI(currentRepo)}/releases/latest/download/${encodeURIComponent(pkg.filename || '')}`;
+        linkEl.target = '_blank';
+        linkEl.rel = 'noopener';
+        linkEl.className = 'btn btn-primary';
+        linkEl.textContent = '⬇ Download Release Asset ↗';
+        card.append(topRow, descEl, codeEl, linkEl);
+        dlRoot.appendChild(card);
+      });
+
+      const hl = document.getElementById('releaseHighlights');
+      hl.textContent = '';
+      (manifest.highlights || []).forEach((x) => {
+        const li = document.createElement('li');
+        li.textContent = x;
+        hl.appendChild(li);
+      });
+
+      const rm = document.getElementById('roadmapList');
+      rm.textContent = '';
+      (manifest.roadmap || []).forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'queue-item';
+        row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;';
+        const left = document.createElement('span');
+        const icon = item.status === 'shipped' ? '✅' : (item.status === 'next' ? '🚀' : '🗓️');
+        left.textContent = `${icon} ${item.title || ''}`;
+        const pill = document.createElement('span');
+        pill.className = 'pill-status';
+        pill.textContent = `${item.status || ''} · ${item.tag || ''}`;
+        row.append(left, pill);
+        rm.appendChild(row);
+      });
+
+      // Opportunistically check live GitHub latest release if online
+      try {
+        const ghRes = await fetch(`https://api.github.com/repos/${currentRepo}/releases/latest`);
+        if (ghRes.ok) {
+          const rel = await ghRes.json();
+          if (rel.tag_name) {
+            document.getElementById('relSourceTag').textContent = `GitHub Live: ${rel.tag_name}`;
+            document.getElementById('ghReleasesLink').href = rel.html_url || document.getElementById('ghReleasesLink').href;
+          }
+        } else if (ghRes.status === 404) {
+          document.getElementById('relSourceTag').textContent = `Tag v${manifest.version} pending release publish`;
+          dlRoot.querySelectorAll('a.btn-primary').forEach((a) => {
+            a.href = `https://github.com/${currentRepo}/releases`;
+            a.textContent = '📦 View Releases / Build Locally ↗';
+          });
+        }
+      } catch (_) {}
+    }
+
+    function collectDiagnostics() {
+      const stats = heroAvatar?.engine?.getPerfStats?.() || {};
+      return {
+        appVersion: document.getElementById('siteVersionBadge')?.textContent || 'v1.2.0',
+        userAgent: navigator.userAgent,
+        language: navigator.language,
+        platform: navigator.platform,
+        hardwareConcurrency: navigator.hardwareConcurrency || null,
+        hasSpeechSynthesis: 'speechSynthesis' in window,
+        hasWebSerial: Boolean(navigator.serial),
+        hasMediaDevices: Boolean(navigator.mediaDevices),
+        webglStats: { bufferWidth: stats.bufferWidth || 0, bufferHeight: stats.bufferHeight || 0, drawCalls: stats.drawCalls || 0 }
+      };
+    }
+
+    async function refreshSupportQueue() {
+      const list = document.getElementById('supportQueueList');
+      try {
+        const res = await fetch('/api/feedback');
+        if (!res.ok) throw new Error('offline');
+        const data = await res.json();
+        if (!data.items?.length) {
+          list.innerHTML = '<div class="queue-item" style="color:var(--mut);">No local tickets yet — submit the form to log the first entry.</div>';
+          return;
+        }
+        list.innerHTML = '';
+        data.items.forEach((it) => {
+          const row = document.createElement('div');
+          row.className = 'queue-item';
+          const hdr = document.createElement('div');
+          hdr.style.cssText = 'display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;';
+          const title = document.createElement('strong');
+          title.textContent = `${it.ticket_id} · ${it.subject}`;
+          const pill = document.createElement('span');
+          pill.className = 'pill-status';
+          pill.textContent = `${it.kind} · ${it.status}`;
+          hdr.append(title, pill);
+          const meta = document.createElement('div');
+          meta.style.cssText = 'font-size:12px;color:var(--mut);';
+          meta.textContent = `${it.platform || ''} · ${it.message_preview || ''}`;
+          row.append(hdr, meta);
+          list.appendChild(row);
+        });
+      } catch (_) {
+        const local = JSON.parse(localStorage.getItem('ratavia_portal_tickets_v1') || '[]');
+        if (!local.length) {
+          list.innerHTML = '<div class="queue-item" style="color:var(--mut);">Static preview mode — submissions save locally in browser or open cleanly as GitHub Issues.</div>';
+          return;
+        }
+        list.textContent = '';
+        local.slice().reverse().forEach((it) => {
+          const row = document.createElement('div');
+          row.className = 'queue-item';
+          const hdr = document.createElement('div');
+          hdr.style.cssText = 'display:flex;justify-content:space-between;gap:8px;';
+          const strong = document.createElement('strong');
+          strong.textContent = `${it.ticket_id || ''} · ${it.subject || ''}`;
+          const pill = document.createElement('span');
+          pill.className = 'pill-status';
+          pill.textContent = it.kind || '';
+          hdr.append(strong, pill);
+          row.appendChild(hdr);
+          list.appendChild(row);
+        });
+      }
+    }
+
+    document.getElementById('feedbackForm').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const resultEl = document.getElementById('fbResultMsg');
+      const payload = {
+        kind: document.getElementById('fbKind').value,
+        platform: document.getElementById('fbPlatform').value,
+        name: document.getElementById('fbName').value.trim(),
+        email: document.getElementById('fbEmail').value.trim(),
+        subject: document.getElementById('fbSubject').value.trim(),
+        message: document.getElementById('fbMessage').value.trim(),
+        diagnostics: document.getElementById('fbAttachDiag').checked ? collectDiagnostics() : null
+      };
+      try {
+        const res = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('server rejected');
+        const json = await res.json();
+        resultEl.textContent = `✅ Logged ticket ${json.ticket_id} cleanly!`;
+        document.getElementById('fbSubject').value = '';
+        document.getElementById('fbMessage').value = '';
+        refreshSupportQueue();
+      } catch (_) {
+        const local = JSON.parse(localStorage.getItem('ratavia_portal_tickets_v1') || '[]');
+        const tid = `RTV-LOCAL-${String(Date.now()).slice(-5)}`;
+        local.push({ ticket_id: tid, ...payload });
+        localStorage.setItem('ratavia_portal_tickets_v1', JSON.stringify(local.slice(-20)));
+        resultEl.textContent = `✅ Saved ${tid} locally (click Open GitHub Issue to sync publicly).`;
+        refreshSupportQueue();
+      }
+    });
+
+    document.getElementById('btnOpenGhIssue').addEventListener('click', () => {
+      const kind = document.getElementById('fbKind').value;
+      const subj = document.getElementById('fbSubject').value.trim() || 'RatavIA Feedback';
+      const msg = document.getElementById('fbMessage').value.trim();
+      const plat = document.getElementById('fbPlatform').value;
+      const body = `**Type:** ${kind}\n**Platform:** ${plat}\n\n${msg}\n\n\`\`\`json\n${JSON.stringify(collectDiagnostics(), null, 2)}\n\`\`\``;
+      const url = `https://github.com/${currentRepo}/issues/new?title=${encodeURIComponent(`[${kind.toUpperCase()}] ${subj}`)}&body=${encodeURIComponent(body)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    document.getElementById('btnDownloadDiag').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(collectDiagnostics(), null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = u;
+      a.download = `ratavia-diagnostics-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(u);
+    });
+
+    document.getElementById('btnRefreshTickets').addEventListener('click', refreshSupportQueue);
+
+    loadManifestAndReleases();
+    refreshSupportQueue();
+  </script>
+</body>
+</html>

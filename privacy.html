@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RatavIA Privacy Policy</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.65; max-width: 780px; margin: 40px auto; padding: 0 20px; color: #0f172a; background: #f8fafc; }
+    h1, h2 { color: #0369a1; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; margin: 18px 0; }
+    a { color: #0284c7; }
+    code { background: #e2e8f0; padding: 2px 6px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <p><a href="./index.html">&larr; Back to RatavIA</a></p>
+  <h1>RatavIA Privacy Policy</h1>
+  <p><strong>Effective Date:</strong> December 4, 2026 &middot; Applies to RatavIA Android Companion (<code>com.acidcow.ratavia</code>), Windows Desktop Overlay, Chrome Extension, and Web Studio.</p>
+
+  <div class="card">
+    <h2>1. Local-First &amp; Zero Advertising Tracking</h2>
+    <p>RatavIA is built as an offline-first accessibility tool. The Android app, desktop runtime, and web studio contain <strong>zero third-party advertising SDKs, behavioral analytics trackers, or data brokers</strong>.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Permissions &amp; On-Device Accessibility Services</h2>
+    <ul>
+      <li><strong>Camera (<code>android.permission.CAMERA</code>)</strong>: Used solely on-device for MediaPipe hand-gesture / sign recognition, offline Google ML Kit OCR text reading, and 3D spatial wayfinding, or streamed directly by user action to your own RatavIA Desktop Studio over local USB (<code>127.0.0.1</code>) or Wi-Fi LAN. Frames are never uploaded to RatavIA servers.</li>
+      <li><strong>Microphone (<code>android.permission.RECORD_AUDIO</code> &amp; <code>FOREGROUND_SERVICE_MICROPHONE</code>)</strong>: Used only when you actively initiate voice dictation, live microphone sign interpretation, or opt-in voice commands locally on-device.</li>
+      <li><strong>Media Playback Audio Capture (<code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>)</strong>: Used strictly upon explicit per-session OS user consent to capture internal app/video/call audio on-device for real-time sign language and caption interpretation. Audio buffers remain completely local on your device.</li>
+      <li><strong>Floating Sign Overlay (<code>SYSTEM_ALERT_WINDOW</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code>)</strong>: Displays the user-controlled floating 3D sign interpreter avatar and compact live captions over other applications so Deaf and hard-of-hearing individuals can watch videos or participate in calls accessibly.</li>
+      <li><strong>Notification Reader (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>, Optional)</strong>: Used only if you explicitly grant notification listener access to sign or read incoming alerts aloud locally on-device; notification content is held only in memory and never transmitted externally.</li>
+      <li><strong>Offline Speech Output</strong>: Uses Android's built-in <code>TextToSpeech</code> engine without requiring internet access.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>3. Optional Third-Party AI Providers</h2>
+    <p>Core signing, captioning, camera vision, and offline speech operate with zero cloud agent installed. If you explicitly configure an optional Google Gemini API key or external endpoint in Studio settings, prompts are sent directly from your browser/device to that provider under your own API credentials; RatavIA does not intermediate or store your keys on any server.</p>
+  </div>
+
+  <div class="card">
+    <h2>4. Support &amp; Contact</h2>
+    <p>Questions, Android tester requests, or data deletion inquiries: <a href="mailto:rataviaaccessibility@gmail.com">rataviaaccessibility@gmail.com</a> or <a href="https://github.com/Acidcow/ratavia-portal/issues">github.com/Acidcow/ratavia-portal/issues</a>.</p>
+  </div>
+</body>
+</html>

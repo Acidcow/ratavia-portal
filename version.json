@@ -1,0 +1,82 @@
+{
+  "name": "RatavIA Accessibility Platform",
+  "version": "1.3.6",
+  "tag": "v1.3.6",
+  "repo": "Acidcow/RatavIA",
+  "portalRepo": "Acidcow/ratavia-portal",
+  "testerEmail": "rataviaaccessibility@gmail.com",
+  "playAppUrl": "",
+  "playDevUrl": "",
+  "releasedAt": "2026-12-04",
+  "packages": [
+    {
+      "id": "portable",
+      "title": "Full Accessibility Suite (Windows / macOS)",
+      "filename": "RatavIA-Portable-v1.2.zip",
+      "sizeLabel": "~152 MB",
+      "description": "Complete offline Web Studio, Chloe default + 5 photorealistic 3D human interpreters, 34 VRM models, Whisper ASR + WASAPI scripts, Chrome Extension, DIY ESP32 Braille firmware, and one-click installers.",
+      "installCmdWin": "Setup-RatavIA.bat",
+      "installCmdMac": "bash installer/install_mac.sh"
+    },
+    {
+      "id": "extension",
+      "title": "Chrome MV3 Overlay & Form Dictation Extension",
+      "filename": "RatavIA-Chrome-Extension-v1.2.zip",
+      "sizeLabel": "~30 MB",
+      "description": "Unpacked Chromium extension floating transparently over YouTube, Teams, Meet, and Netflix with Chloe default, Auto-CC, 16kHz WAV Sound-Out ASR, off-thread CV Sign Cam, Form Dictation, and Pop-Out Relay.",
+      "installCmdWin": "chrome://extensions -> Developer mode -> Load unpacked",
+      "installCmdMac": "chrome://extensions -> Developer mode -> Load unpacked"
+    },
+    {
+      "id": "desktop-exe",
+      "title": "Windows Desktop Pet & Roam Overlay (.exe)",
+      "filename": "ratavia-desktop-v1.2-win-x64.exe",
+      "sizeLabel": "~2.8 MB",
+      "description": "Standalone native Rust + WebView2 Desktop Overlay executable with Full-Screen Roam, Dockable Caption Teleprompter, Pinbar, and Explorer context menu support.",
+      "installCmdWin": "ratavia-desktop-v1.2-win-x64.exe --pet",
+      "installCmdMac": "Requires Windows 10/11 WebView2 (use Portable ZIP on macOS)"
+    },
+    {
+      "id": "android-apk",
+      "title": "Android Companion & Offline 3D Interpreter (.apk / Play .aab)",
+      "filename": "RatavIA-Android-v1.3.6.apk",
+      "sizeLabel": "~57 MB",
+      "description": "Standalone Android app (Android 8+, targetSdk 36) with Opt-In Mic Assist (off by default to protect media playback), Incremental Clause-Streaming Speech Recognizer (<1s time-to-first-sign), Dual-Channel Safe Coexistence, Lightweight Overlay GPU Preset, Interpretation Drop & Dictionary-Gap Metrics, Non-Skip Adaptive Signing Queue, Faster ASL-STE100 Engine & Motion Controls, Multi-Select Input Dropdown, Guided Accessibility Setup Wizard, Floating Sign Overlay + Edge Menu, Share-Sheet Intent Receiver, Live ML Kit OCR Viewfinder, and Dual-Channel WAV Replay.",
+      "installCmdWin": "adb install -r RatavIA-Android-v1.3.6.apk",
+      "installCmdMac": "adb install -r RatavIA-Android-v1.3.6.apk"
+    },
+    {
+      "id": "linux-deb",
+      "title": "Linux Studio & Desktop Overlay (.deb / .tar.gz)",
+      "filename": "ratavia_1.2.0_amd64.deb",
+      "sizeLabel": "~145 MB",
+      "description": "Debian/Ubuntu/Mint package & portable tarball installing RatavIA Web Studio, native Desktop overlay, Whisper/ASR automation, and desktop launcher shortcuts.",
+      "installCmdWin": "sudo apt install ./ratavia_1.2.0_amd64.deb",
+      "installCmdMac": "bash installer/build_linux_packages.sh"
+    },
+    {
+      "id": "core-sdk",
+      "title": "White-Label <ratavia-avatar> Core SDK + Lazy Plugins",
+      "filename": "RatavIA-Core-SDK-v1.2.zip",
+      "sizeLabel": "~0.4 MB",
+      "description": "Zero-lexicon lightweight 3D Web Component with Chloe default, auto-fit normalization, and lazy chunks for Sign Language, Vision/Braille, Lip-Reading (VSR), Spatial Wayfinding, and Motility Control.",
+      "installCmdWin": "<script src=\"public/ratavia_core_avatar.min.js\"></script>",
+      "installCmdMac": "<script src=\"public/ratavia_core_avatar.min.js\"></script>"
+    }
+  ],
+  "highlights": [
+    "Multi-Camera Switcher, Offline Mobile Sign CV (MediaPipe WASM + Optical Fallback), 256px+ROI Crop Optimization (~6.25x pixel reduction) & Built-In Camera OCR",
+    "3D Spatial Gaussian Splatting Wayfinding (Home/Office/Store clock-face audio/Braille locator) & Opt-In AES-256-GCM Local Person Recognition Vault",
+    "Daily Dictionary Calibration Scheduler (-73% to -75% demographic RMSE), YouTube Side-by-Side Sign Trainer & Live Lip-Reading VSR",
+    "Persistent Multi-Monitor Desktop Window Snap Memory, Safe Automation Macros, Local File Watcher & Store Packaging (Play .aab, Microsoft Store MSIX, Linux .deb)"
+  ],
+  "roadmap": [
+    { "status": "shipped", "title": "Core SDK + Lazy Plugin Architecture, Braille Clean ARIA & LAN Companion", "tag": "v1.1.0" },
+    { "status": "shipped", "title": "Offline Android 3D Chloe, 2.5D Mesh Physics, AES-256 Vault & Gamepad Motility", "tag": "v1.2.0" },
+    { "status": "shipped", "title": "Mobile Offline Sign CV, Camera OCR, 3D Spatial Splat Wayfinding & Multi-Store Automation", "tag": "v1.2.1" },
+    { "status": "next", "title": "Google Play Store Internal Testing (.aab v1.2.3), IRIS Branding & Captions Bubble Spec", "tag": "v1.3.0" },
+    { "status": "next", "title": "Dockable Low-Power Android Home-Screen Widget & Bi-Directional Phone Call Bridge", "tag": "v1.3.0" },
+    { "status": "next", "title": "Per-PID Windows WASAPI Process Loopback & Azure Code-Signed Setup EXE", "tag": "v1.3.0" },
+    { "status": "planned", "title": "Optional Native TensorRT/YOLO Multi-Person Sign Vision Backend", "tag": "v1.4.0" }
+  ]
+}
