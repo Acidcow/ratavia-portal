@@ -1,0 +1,80 @@
+{
+  "name": "RatavIA Accessibility Platform",
+  "version": "1.3.7",
+  "tag": "v1.3.7",
+  "repo": "Acidcow/RatavIA",
+  "portalRepo": "Acidcow/ratavia-portal",
+  "testerEmail": "rataviaaccessibility@gmail.com",
+  "playAppUrl": "",
+  "playDevUrl": "",
+  "releasedAt": "2026-12-06",
+  "packages": [
+    {
+      "id": "portable",
+      "title": "Full Accessibility Suite (Windows / macOS)",
+      "filename": "RatavIA-Portable-v1.3.7.zip",
+      "sizeLabel": "~152 MB",
+      "description": "Complete offline Web Studio, Chloe default + 5 photorealistic 3D human interpreters, 34 VRM models, Searchable Sign Dictionary & Modular Language Packs (ASL/BSL/SASL), Ambient Sign Learner pipeline, Whisper ASR + WASAPI scripts, Chrome Extension, DIY ESP32 Braille firmware, and one-click installers.",
+      "installCmdWin": "Setup-RatavIA.bat",
+      "installCmdMac": "bash installer/install_mac.sh"
+    },
+    {
+      "id": "extension",
+      "title": "Chrome MV3 Overlay & Form Dictation Extension",
+      "filename": "RatavIA-Chrome-Extension-v1.3.7.zip",
+      "sizeLabel": "~30 MB",
+      "description": "Unpacked Chromium extension floating transparently over YouTube, Teams, Meet, and Netflix with Chloe default, Auto-CC, 16kHz WAV Sound-Out ASR, off-thread CV Sign Cam, Form Dictation, and Pop-Out Relay.",
+      "installCmdWin": "chrome://extensions -> Developer mode -> Load unpacked",
+      "installCmdMac": "chrome://extensions -> Developer mode -> Load unpacked"
+    },
+    {
+      "id": "desktop-exe",
+      "title": "Windows Desktop Pet & Roam Overlay (.exe)",
+      "filename": "ratavia-desktop-v1.3.7-win-x64.exe",
+      "sizeLabel": "~2.8 MB",
+      "description": "Standalone native Rust + WebView2 Desktop Overlay executable with Full-Screen Roam, Dockable Caption Teleprompter, Pinbar, and Explorer context menu support.",
+      "installCmdWin": "ratavia-desktop-v1.3.7-win-x64.exe --pet",
+      "installCmdMac": "Requires Windows 10/11 WebView2 (use Portable ZIP on macOS)"
+    },
+    {
+      "id": "android-apk",
+      "title": "Android Companion & Offline 3D Interpreter (.apk / Play .aab)",
+      "filename": "RatavIA-Android-v1.3.7.apk",
+      "sizeLabel": "~57 MB",
+      "description": "Standalone Android app (Android 8+, targetSdk 36) with DRM-capable TYPE_ACCESSIBILITY_OVERLAY + opt-in Subtitle/Live Caption Reader, Cinema/Stealth overlay controls, In-App Learner Sign Dictionary & Multi-Standard Comparator (ASL/BSL/SASL), Modular Language Packs, Incremental Clause-Streaming Speech Recognizer, Dual-Channel WAV Replay, Live ML Kit OCR Viewfinder, and Share-Sheet Intent Receiver.",
+      "installCmdWin": "adb install -r RatavIA-Android-v1.3.7.apk",
+      "installCmdMac": "adb install -r RatavIA-Android-v1.3.7.apk"
+    },
+    {
+      "id": "linux-deb",
+      "title": "Linux Studio & Desktop Overlay (.deb / .tar.gz)",
+      "filename": "ratavia_1.3.7_amd64.deb",
+      "sizeLabel": "~145 MB",
+      "description": "Debian/Ubuntu/Mint package & portable tarball installing RatavIA Web Studio, native Desktop overlay, Whisper/ASR automation, and desktop launcher shortcuts.",
+      "installCmdWin": "sudo apt install ./ratavia_1.3.7_amd64.deb",
+      "installCmdMac": "bash installer/build_linux_packages.sh"
+    },
+    {
+      "id": "core-sdk",
+      "title": "White-Label <ratavia-avatar> Core SDK + Lazy Plugins",
+      "filename": "RatavIA-Core-SDK-v1.3.7.zip",
+      "sizeLabel": "~0.4 MB",
+      "description": "Zero-lexicon lightweight 3D Web Component with Chloe default, auto-fit normalization, and lazy chunks for Sign Language, Vision/Braille, Lip-Reading (VSR), Spatial Wayfinding, and Motility Control.",
+      "installCmdWin": "<script src=\"public/ratavia_core_avatar.min.js\"></script>",
+      "installCmdMac": "<script src=\"public/ratavia_core_avatar.min.js\"></script>"
+    }
+  ],
+  "highlights": [
+    "Curated 310 Multi-Keyframe Sign Clips, Quaternion Slerp, 2-Handed BSL Fingerspelling & 0 Silent Lexicon Collisions (honest Alpha QA tagging)",
+    "Android DRM Accessibility Overlay + Opt-In Subtitle/Live Caption Reader, Cinema/Stealth Sliver Mode & OOM Self-Recovery",
+    "In-App Learner Sign Dictionary & Multi-Standard Comparator (ASL/BSL/SASL) with Difference Highlighting + Optional Language Packs",
+    "Ambient Background Video Sign Learner (ratavia-sign-packs assimilation), Per-Standard Dictionaries & Verified Audit Gates"
+  ],
+  "roadmap": [
+    { "status": "shipped", "title": "Core SDK + Lazy Plugin Architecture, Braille Clean ARIA & LAN Companion", "tag": "v1.1.0" },
+    { "status": "shipped", "title": "Offline Android 3D Chloe, 2.5D Mesh Physics, AES-256 Vault & Gamepad Motility", "tag": "v1.2.0" },
+    { "status": "shipped", "title": "DRM Accessibility Overlay, Subtitle Reader, Quick Settings Tile, Home Widget, Ambient Sentinel, Learner Dictionary & Language Packs", "tag": "v1.3.7" },
+    { "status": "in-progress", "title": "Android Overlay Stability & Audio Recovery, Play Console FGS Preflight Gate, 3D Gaussian Splat SLAM & Photogrammetry AI Lab, Distributed Dev Trainer", "tag": "v1.3.8" },
+    { "status": "planned", "title": "Cross-Platform Icon Alignment (US-2212), Spatial Wayfinder Physical Walk-Test & Remediation (US-2214), Per-PID Windows WASAPI & Human Deaf QA Sign Verification", "tag": "v1.4.0" }
+  ]
+}
