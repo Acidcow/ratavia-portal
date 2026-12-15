@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RatavIA — Complete User Guide &amp; Platform Manual (v1.2)</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --subtle: #eef3f8;
+      --border: #dbe4ef;
+      --text: #0f172a;
+      --sec: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --emerald: #047857;
+      --amber: #b45309;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .badge {
+      font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent-dark); border: 1px solid rgba(2,132,199,0.25);
+    }
+    .search-box {
+      width: 260px; max-width: 40vw; padding: 7px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--subtle); font-size: 13px; color: var(--text);
+    }
+    .search-box:focus { outline: none; border-color: var(--accent); background: #fff; }
+    .layout {
+      max-width: 1240px; margin: 22px auto; padding: 0 20px;
+      display: grid; grid-template-columns: 260px 1fr; gap: 24px;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static !important; }
+    }
+    .sidebar {
+      position: sticky; top: 76px; align-self: start;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; box-shadow: 0 8px 24px -12px rgba(15,23,42,0.08);
+    }
+    .nav-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 4px 8px 8px; }
+    .nav-link {
+      display: block; padding: 7px 10px; border-radius: 9px; text-decoration: none;
+      color: var(--sec); font-size: 13px; font-weight: 500; margin-bottom: 2px;
+    }
+    .nav-link:hover { background: var(--accent-soft); color: var(--accent-dark); }
+    .content { display: flex; flex-direction: column; gap: 20px; padding-bottom: 48px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; box-shadow: 0 10px 28px -14px rgba(15,23,42,0.09);
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 12px; font-size: 19px; color: var(--accent-dark); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { margin: 16px 0 8px; font-size: 14.5px; color: var(--text); }
+    p, li { color: var(--sec); font-size: 14px; }
+    ul, ol { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px;
+      background: var(--subtle); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); color: #0f172a;
+    }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 12px;
+      overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+    }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 10px; }
+    .tile {
+      background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .tile strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 13.5px; }
+    .callout {
+      padding: 12px 14px; border-radius: 12px; margin: 12px 0; font-size: 13.5px;
+      background: var(--accent-soft); border-left: 4px solid var(--accent); color: var(--text);
+    }
+    .callout.warn { background: rgba(245,158,11,0.12); border-left-color: #d97706; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    .hidden-sec { display: none; }
+    .btn-link {
+      display: inline-block; padding: 7px 14px; border-radius: 10px; background: var(--accent);
+      color: #fff; text-decoration: none; font-weight: 600; font-size: 13px;
+    }
+    .btn-link:hover { background: var(--accent-dark); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <!-- Inline Surfer "Kiff" Shaka Icon -->
+      <svg width="36" height="36" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="mb" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient>
+          <linearGradient id="ms" x1="20%" y1="10%" x2="85%" y2="95%"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+        </defs>
+        <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#mb)" stroke="#38bdf8" stroke-width="10"/>
+        <path d="M98 184 C78 170 68 142 66 118 L40 94 C31 85 37 68 51 69 C61 70 72 80 86 96 L94 102 C98 86 110 82 122 86 C134 80 148 83 156 91 L170 100 L192 66 C199 54 216 58 214 73 L194 126 C188 156 174 176 154 186 Z" fill="url(#ms)" stroke="#0f172a" stroke-width="8"/>
+      </svg>
+      <div>
+        <div class="brand-title">RatavIA Platform Manual <span class="badge">v1.3.0 Complete Guide</span></div>
+        <div class="brand-sub">3D Sign Interpreter • CV Sign-to-Speech • Live Form Dictation • Sound Out Whisper ASR</div>
+      </div>
+    </div>
+    <input id="manualSearch" class="search-box" type="search" placeholder="Filter manual topics (e.g. dictation, webcam, installer)..." />
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="nav-title">Contents</div>
+      <a class="nav-link" href="#overview">1. Mission &amp; Platform Overview</a>
+      <a class="nav-link" href="#installer">2. Installer &amp; Local Services</a>
+      <a class="nav-link" href="#chrome-install">3. Installing the Chrome Extension</a>
+      <a class="nav-link" href="#channels">4. Audio, Stream &amp; Input Channels</a>
+      <a class="nav-link" href="#dictation">5. Form Dictation (Fill Inputs)</a>
+      <a class="nav-link" href="#vision">6. CV Sign-to-Speech &amp; Custom Learning</a>
+      <a class="nav-link" href="#transcribe">7. Transcribe &amp; Record Drawer</a>
+      <a class="nav-link" href="#subtitles">8. Optimizations &amp; Dual Subtitles</a>
+      <a class="nav-link" href="#studio">9. Full RatavIA Web Studio</a>
+      <a class="nav-link" href="#shortcuts">10. Mouse &amp; Keyboard Shortcuts</a>
+      <a class="nav-link" href="#roadmap">11. Accessibility Roadmap (Vision &amp; Motility)</a>
+      <a class="nav-link" href="#troubleshoot">12. Troubleshooting</a>
+    </aside>
+
+    <div class="content" id="sectionsRoot">
+      <section id="overview" class="card">
+        <h1>RatavIA — Accessibility &amp; Bi-Directional Sign Interpretation</h1>
+        <p>RatavIA retains its modular interactive avatar foundation while evolving specifically to close communication gaps for <strong>persons with hearing disabilities</strong> across <strong>work, study, and personal life on the go</strong>.</p>
+        <p>Using <strong>lifelike 3D human models</strong>, configurable sign clarity options, diverse sign standards (<strong>ASL, SASL, BSL</strong>) &amp; diction/voice profiles, and real-time computer vision, RatavIA delivers ubiquitous <strong>bi-directional sign language interpretation</strong> across <strong>Desktop interactions, Chrome browser overlays, and Mobile devices</strong>.</p>
+        <div class="grid2">
+          <div class="tile">
+            <strong>🤟 Lifelike Chrome &amp; Desktop Overlay</strong>
+            Floats realistic human interpreters (Elena, Nadia, David, Marcus, Dr. Maya, Chloe) or VRM rigs transparently over YouTube, Netflix, Google Meet, Teams, or any webpage.
+          </div>
+          <div class="tile">
+            <strong>⌨️ Live Form Input Dictation</strong>
+            Routes speech, tab audio, selected audio devices, or hand signs into typed text inside any focused webpage <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, or rich editor.
+          </div>
+          <div class="tile">
+            <strong>👁️ Bi-Directional Camera Sign-to-Speech</strong>
+            Reads gestures via a computer webcam or cellphone camera (offline MediaPipe 21-point skeletons) for live <strong>Sign &rarr; Text &rarr; Speech</strong> translation — plus custom/non-standard gesture learning.
+          </div>
+          <div class="tile">
+            <strong>⚡ Latency-Aware Optimizations</strong>
+            Optional statement simplification &amp; compression levels (<code>0–3</code>), dual-track scrolling subtitles, and speaker voice-print diarization keep live signing accurate and lag-free.
+          </div>
+        </div>
+      </section>
+
+      <section id="installer" class="card">
+        <h2>📦 2. Product Portal, Installers, Android APK &amp; Local Services</h2>
+        <p>Browse the <a href="https://acidcow.github.io/ratavia-portal/" target="_blank" rel="noopener"><strong>RatavIA Product Portal</strong></a> or <a href="https://github.com/Acidcow/ratavia-portal/releases" target="_blank" rel="noopener">GitHub Releases</a> for versioned downloads — or run <code>Build-RatavIA.ps1</code> / extract <code>dist/RatavIA-Portable-v1.2.zip</code> and launch <code>Setup-RatavIA.bat</code> (Windows) or <code>bash installer/install_mac.sh</code> (macOS). Want Google Play Internal Testing access for Android? Email <a href="mailto:rataviaaccessibility@gmail.com?subject=RatavIA%20Android%20Internal%20Testing%20Request"><code>rataviaaccessibility@gmail.com</code></a> with your Google Play email.</p>
+        <ul>
+          <li><strong>RatavIA Web Studio Service</strong> (<code>http://127.0.0.1:8090</code>) — serves the streamlined 3D Studio workspace (Chloe default, top Composer &amp; Execute bar above stage, auto-fitted model scaling), GLB human rigs, and off-thread MediaPipe WASM models.</li>
+          <li><strong>Android Offline 3D Companion</strong> (<code>RatavIA-Android-v1.2.6.apk</code>) — install via sideload or <code>adb install -r RatavIA-Android-v1.2.6.apk</code> for standalone offline 3D signing with Chloe, Live Google ML Kit OCR Viewfinder, Per-Lens Hardware Previews, VoIP/Call Capture Bridge, Blind Voice Command Wake, or one-tap <code>USB Studio</code> / <code>Full Studio</code> tether.</li>
+          <li><strong>Local Whisper ASR Service</strong> (<code>http://127.0.0.1:8000</code>) — runs <code>faster-whisper</code> (<code>tiny.en</code> + <code>ffmpeg</code>) offline on CPU/GPU for Chrome <strong>Sound Out</strong> &amp; <strong>Mic Device</strong> transcription.</li>
+          <li><strong>Unpacked Chrome Extension Bundle</strong> (<code>RatavIA-Chrome-Extension-v1.2.zip</code>) — installed cleanly under <code>%LOCALAPPDATA%\RatavIA\App\chrome-extension</code> with Start Menu &amp; Desktop shortcuts.</li>
+        </ul>
+        <pre># Start both local Studio (:8090) &amp; Whisper ASR (:8000) manually:
+uv run --with faster-whisper python scripts/ratavia_service_manager.py start --open
+
+# Install Android Offline Companion APK via ADB:
+adb install -r RatavIA-Android-v1.2.apk</pre>
+      </section>
+
+      <section id="chrome-install" class="card">
+        <h2>🧩 3. Installing the Chrome Extension</h2>
+        <ol>
+          <li>Open Chrome and navigate to <code>chrome://extensions</code>.</li>
+          <li>Enable <strong>Developer mode</strong> (toggle in the top-right corner).</li>
+          <li>Click <strong>Load unpacked</strong> and select the <code>chrome-extension/</code> folder inside your RatavIA directory (default after install: <code>%LOCALAPPDATA%\RatavIA\chrome-extension</code>).</li>
+          <li>Pin the surfer <strong>"Kiff" Shaka 🤙</strong> icon in Chrome's toolbar.</li>
+          <li>Open the popup anytime to toggle the overlay, launch CV Sign-to-Speech, start Form Dictation, open <strong>Full Studio ↗</strong>, or view this <strong>User Guide ↗</strong>.</li>
+        </ol>
+      </section>
+
+      <section id="channels" class="card">
+        <h2>🔊 4. Audio, Stream &amp; Captions Input Channels</h2>
+        <p>Use the top overlay toolbar or right-click Settings (<strong>⚙️</strong>) to pick your active input channel:</p>
+        <ul>
+          <li><strong>📺 Auto CC</strong> — Automatically enables captions on YouTube and captures live subtitle text across YouTube, Netflix, Prime Video, Disney+, Meet, Teams, and HTML5 <code>&lt;video&gt;</code> tracks.</li>
+          <li><strong>🔊 Sound Out</strong> — Captures browser tab or system audio via Chrome's screen/audio share picker (check <em>Share tab audio</em>) and transcribes speech offline via Local Whisper ASR (<code>:8000</code>). Falls back cleanly to hybrid DOM captions while <code>:8000</code> is stopped.</li>
+          <li><strong>🎙️ Mic / Device</strong> — Uses either your specific chosen audio device in <strong>Right-Click ⚙️ &rarr; Audio Input Device</strong> (USB mic, headset, <code>Stereo Mix</code>, virtual cable) routed through Whisper ASR, or Chrome Web Speech API.</li>
+          <li><strong>👁️ Sign Cam (CV)</strong> — Opens the floating 21-point webcam recognizer to convert your hand signs into spoken TTS, transcript entries, or form text.</li>
+          <li><strong>🎧 Native Windows WASAPI Loopback &amp; 📱 Mobile LAN Companion</strong> — Inside Studio <strong>🎙️ Speakers</strong>, capture Windows headphones/speakers audio directly via <code>pyaudiowpatch</code> without browser tab pickers, or scan the QR code to pair <code>mobile.html</code> over Wi-Fi for remote Speak/Sign triggers and mirrored captions.</li>
+          <li><strong>✍️ Text / Menu</strong> — Highlight any text on a webpage or right-click selected text &rarr; <em>🤟 Sign with RatavIA</em>.</li>
+        </ul>
+      </section>
+
+      <section id="dictation" class="card">
+        <h2>⌨️ 5. Output-to-Input-Field Dictation (Online Form Filling)</h2>
+        <p>You can route any input channel (Mic, Specific Audio Device, Sound Out, Captions, or Sign Cam) directly into webpage form fields without waiting on 3D signing:</p>
+        <ol>
+          <li>Click inside any webpage text box, email compose window, search bar, or textarea — <strong>or right-click an input field &rarr; <em>🎙️ Dictate / Fill Input Field with RatavIA</em></strong>.</li>
+          <li>Choose the <strong>Output Target</strong> dropdown in the overlay bar or Right-Click Settings:
+            <ul>
+              <li><code>🤟 Sign</code> — 3D avatar interpretation + dual subtitles.</li>
+              <li><code>⌨️ Fill Input</code> — Fast pure dictation: types live transcribed audio or CV signs straight into the active input field cleanly (supports React/Vue/standard inputs &amp; rich editors).</li>
+              <li><code>🤟+⌨️ Both</code> — Signs visually on the avatar AND inserts text into the active input field simultaneously.</li>
+            </ul>
+          </li>
+          <li>Optional: Enable <strong>Append Newline</strong> in <strong>⚙️ Settings</strong> if filling multi-line forms or lists.</li>
+        </ol>
+      </section>
+
+      <section id="vision" class="card">
+        <h2>👁️ 6. CV Sign-to-Speech, Cellphone Camera &amp; Custom Learning</h2>
+        <p>Click <strong>👁️ Sign Cam (CV)</strong> in the Extension Popup, choose <strong>👁️ Sign Cam</strong> from the overlay channel menu, or right-click any page &rarr; <em>👁️ Computer Vision Sign-to-Speech / Text</em> (or open Studio on mobile for on-the-go cellphone camera interpretation):</p>
+        <ul>
+          <li>A live camera analyzer renders your 21-point color-coded MediaPipe hand skeleton offline — enabling true <strong>bi-directional sign-to-text-to-speech</strong> communication.</li>
+          <li>Hold standard or custom gestures (Open Hand &rarr; <code>HELLO</code>, Thumbs Up &rarr; <code>GOOD</code>, Point &rarr; <code>YOU</code>, Peace &rarr; <code>SEE</code>, ILY &rarr; <code>LOVE</code>, Fist &rarr; <code>YES</code>, Wave Motion, etc.).</li>
+          <li>Inside Full Studio (<strong>👁️ Vision</strong> &amp; <strong>🤟 Dict &amp; Evolve</strong>), teach RatavIA <strong>custom or non-standard signs</strong> with <strong>⏺️ Learn Motion</strong> or auto-evolve recurring fingerspelled words into permanent compound gestures.</li>
+          <li>Toggle <strong>Speak</strong> to synthesize speech aloud via TTS, and <strong>Type Input</strong> to insert recognized glosses directly into the focused webpage form field (click <strong>🧪 Test</strong> anytime to verify offline).</li>
+        </ul>
+      </section>
+
+      <section id="transcribe" class="card">
+        <h2>⏺️ 7. Live Transcribe &amp; Audio Recording Panel</h2>
+        <p>Click <strong>⏺️</strong> on the overlay dock (or in the Extension Popup / Right-Click Menu) to open the <strong>Transcribe &amp; Record Drawer</strong>:</p>
+        <ul>
+          <li><strong>Timestamped Running Log</strong> — Captures every spoken, captioned, Whisper-decoded, or CV-signed phrase with timestamps and source tags (<code>[00:14 ASR]</code>, <code>[00:19 CV]</code>).</li>
+          <li><strong>⏺️ Record Audio</strong> — Records live audio from active <em>Sound Out</em>, selected <em>Mic / Loopback Device</em>, or default mic with a live elapsed timer, then unlocks <strong>⬇ Audio (.webm)</strong> download.</li>
+          <li><strong>Export &amp; Action Tools</strong> — One-click <strong>📋 Copy</strong>, <strong>⬇ .TXT</strong> plain transcript, <strong>⬇ .SRT</strong> timecoded subtitle export, and <strong>⌨️ Fill Field</strong> to push the latest transcript into a form field anytime.</li>
+        </ul>
+      </section>
+
+      <section id="subtitles" class="card">
+        <h2>💬 8. Low-Latency Compression &amp; Dual Scrolling Subtitles</h2>
+        <p>Right-click anywhere on the 3D character (or click <strong>⚙️</strong>) to tune responsiveness during fast video dialogue:</p>
+        <ul>
+          <li><strong>Text Shortening (Levels 0–3)</strong>: <code>0</code> Verbatim, <code>1</code> Drop light fillers, <code>2</code> Balanced Simplified Technical English + Topic-Comment grammar, <code>3</code> Turbo Brief (&le;9 core glosses).</li>
+          <li><strong>Fluff Stripping &amp; Contextual Repair</strong>: Automatically removes meaningless hesitation fillers (<em>um</em>, <em>uh</em>, stutters, <code>[music]</code> tags) via <strong>Strip Fluff</strong> and repairs mis-heard ASR words/homophones (e.g., <em>"write click"</em> &rarr; <em>"right click"</em>, <em>"colonel"</em> &rarr; <em>"kernel"</em> in IT context) via <strong>Context Repair</strong> across both signing and Form Input Dictation.</li>
+          <li><strong>Optimized Sign Above + Raw Transcript Below</strong>: Top pill strips technical tags and highlights only the active word &amp; fingerspelled letter, scrolling completed words/sentences cleanly out of view (configurable <em>1 sentence</em> or <em>max 8/12/20 words</em>). Bottom pill renders full unrefactored original text at 2&times; capacity and retains it for a configurable lag (<code>+0s</code> to <code>+9s</code>) for clarity.</li>
+          <li><strong>Auto-Hiding HUD</strong>: Moving the cursor off the character fades the toolbar &amp; resize grip automatically so videos remain unobstructed; hovering over the character or top-right corner restores controls immediately.</li>
+        </ul>
+      </section>
+
+      <section id="studio" class="card">
+        <h2>🖥️ 9. Accessing the Full RatavIA Studio</h2>
+        <p>Open <strong>RatavIA Studio</strong> anytime from the Chrome Extension Popup (<strong>🖥️ Full Studio ↗</strong>) or Overlay Settings Panel. The extension automatically probes <code>127.0.0.1:8090</code>, <code>localhost:8090</code>, and <code>127.0.0.1:3000</code> and shows whether the local service is online.</p>
+        <p>Studio features <strong>Linked Full Transcript &amp; Signed Script</strong> panels (speaker separation, metadata, subdued grey fluff tokens, bidirectional hover/click highlight, <code>▶ Replay</code>, and <code>.TXT/.JSON</code> export), multi-source <strong>Interpret</strong> input selection (Mic/Device, Sound Out, CV Camera, Stream CC) with an optional <strong>Experimental Independent 3D Model per Source</strong> split stage in <strong>🎥 Stage</strong> (disabled by default), live <strong>⚡ Graphics Quality Presets &amp; Zero-GPU Headless Mode</strong> (<em>High</em> / <em>Balanced</em> / <em>Eco</em> / <em>Off (0 GPU)</em>, FPS cap &amp; resolution scaling for low-spec PCs or Braille/Audio-only operation), expressive NMM facial grammar &amp; lip-mouthing across photorealistic GLBs, Acoustic Voice-Print Diarization (with opt-in <strong>Auto-Avatar</strong>), Video Motion Learning, Pose Comparison benchmarking, 34 bundled VRM characters, and Ollama streaming LLM integration.</p>
+      </section>
+
+      <section id="shortcuts" class="card">
+        <h2>⌨️ 10. Mouse &amp; Keyboard Shortcuts Reference</h2>
+        <table>
+          <thead><tr><th>Control / Shortcut</th><th>Context</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><code>Right-Click Avatar</code> or <code>⚙️</code></td><td>Overlay</td><td>Open/close full Settings &amp; Service Panel</td></tr>
+            <tr><td><code>Ctrl + Click Avatar</code> or <code>⏩</code></td><td>Overlay</td><td>Skip queued caption backlog &amp; jump straight to live dialog</td></tr>
+            <tr><td><code>Drag ⠿</code> / <code>Drag ↘</code></td><td>Overlay</td><td>Move overlay freely anywhere / Resize overlay window</td></tr>
+            <tr><td><code>Right-Click Input Field</code></td><td>Any Webpage</td><td>Activate live Form Input Dictation into that field</td></tr>
+            <tr><td><code>Arrow Keys</code> / <code>WASD</code></td><td>Web Studio</td><td>Turn &amp; walk avatar across stage</td></tr>
+            <tr><td><code>Space</code> / <code>R</code> / <code>T</code> / <code>M</code></td><td>Web Studio</td><td>Pause/Resume signing (or walk) / Reset / Torso-Up / 3D Hand Mesh</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="roadmap" class="card">
+        <h2>🧩 11. Modular Plugins, White-Label Core SDK &amp; Accessibility Modes</h2>
+        <div class="grid2">
+          <div class="tile">
+            <strong>🏷️ White-Label Core &amp; 🪟 Pop-Out Windows</strong>
+            Standalone <code>ratavia_core_avatar.min.js</code> &amp; <code>&lt;ratavia-avatar&gt;</code> Web Component (<code>whitelabel_showcase.html</code>) let third-party apps embed a re-brandable avatar interface, dynamically lazy-load accessibility modules from <code>public/plugins/*.min.js</code> (Sign Language, Vision Assist, Motility Assist), and open chromeless pop-out windows (<code>?mode=popout</code> / Extension <code>🪟</code>) with live cross-tab caption &amp; selection relay from active browser tabs.
+          </div>
+          <div class="tile">
+            <strong>🪟 Native Desktop Virtual-Pet (<code>ratavia-desktop.exe</code>)</strong>
+            Borderless, zero-shadow transparent Windows WebView2 companion anchored above the taskbar with multi-monitor DPI transparency, right-click Context Menu (<code>☰</code>), inline <strong>💬 Translate</strong> bar, <strong>Auto-Expand on Zoom</strong>, floating <strong>👻 Ghost ON</strong> recovery badge, Windows Explorer right-click <em>"Interpret, Voice &amp; Sign with RatavIA"</em> integration, and configurable Teleprompter + speaker-logged <code>.TXT/.SRT/.MD</code> exports.
+          </div>
+          <div class="tile">
+            <strong>👁️‍🗨️ Vision-Impaired, 👄 Lip-Reading &amp; 🦾 Motility Plugins</strong>
+            Enable inside <strong>🧩 Plugins &amp; SDK</strong> for spoken camera narration, <strong>🔎 Read Selection / Clipboard</strong>, <strong>🔤 Image / Screenshot OCR</strong> (offline Windows OCR into speech + Braille), <strong>⠿ Braille Clean ARIA (HID/NVDA)</strong> (20/40-cell refreshable Braille &amp; <code>🔌 DIY Serial</code> ESP32 stream), <strong>👄 15-Viseme Lip-Reading (VSR)</strong>, high-contrast mode, voice commands, hover <strong>🎯 Dwell Clicker (1.1s)</strong>, webcam <strong>🙂 Head-Nod/Shake/Blink</strong> triggers, <strong>🕹️ Arcade Gamepad</strong> scanning, and single-switch <code>Space</code> scanning.
+          </div>
+          <div class="tile">
+            <strong>🧬 Demographic Kinematics, Multi-Cam CV/OCR &amp; 3D Spatial Wayfinding</strong>
+            Switch multi-camera inputs &amp; <code>256px+Crop</code> CV presets across Studio, Extension &amp; Offline Mobile; tap <strong>🔍 Read Text</strong> for embedded camera OCR; map rooms via sparse <strong>🧭 3D Spatial Splat Wayfinding</strong> to locate remembered goods by clock-face bearing; tune signing by <strong>Age &amp; Register</strong>; and mint licenses via <code>scripts/issue_license_token.mjs</code>.
+          </div>
+        </div>
+      </section>
+
+      <section id="troubleshoot" class="card">
+        <h2>🛠️ 12. Troubleshooting</h2>
+        <ul>
+          <li><strong>Sound Out receives audio but no text appears</strong>: Verify the Whisper ASR server is running on <code>http://127.0.0.1:8000/health</code> (run <code>scripts/start_asr_server.bat</code>) and <code>ffmpeg</code> is on PATH.</li>
+          <li><strong>Form Dictation didn't type into an input</strong>: Click once inside the target form input or right-click it &rarr; <em>🎙️ Dictate / Fill Input</em> so RatavIA locks onto that element.</li>
+          <li><strong>Full Studio button shows Offline</strong>: Launch <code>scripts/ratavia_service_manager.py start</code> (or click the Desktop <em>RatavIA Studio &amp; Services</em> shortcut).</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const searchEl = document.getElementById('manualSearch');
+    const sections = Array.from(document.querySelectorAll('#sectionsRoot > section'));
+    searchEl.addEventListener('input', (e) => {
+      const q = (e.target.value || '').trim().toLowerCase();
+      sections.forEach((sec) => {
+        const hit = !q || sec.textContent.toLowerCase().includes(q);
+        sec.classList.toggle('hidden-sec', !hit);
+      });
+    });
+  </script>
+</body>
+</html>
